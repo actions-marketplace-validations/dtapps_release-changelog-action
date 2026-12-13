@@ -209,8 +209,9 @@ discussions:
 - 支持 `vX.Y.Z`、`vX.Y.Z-rc.N`、`vX.Y.Z-beta.N`、`vX.Y.Z-alpha.N`、`vX.Y.Z-nightly.YYYYMMDD` 和 `vYYYYMMDDHHmmss`。
 - `vYYYYMMDDHHmmss`（如 `v20261202164234`）按正式版处理，使用 14 位时间戳数值参与排序；可与历史三段版本共存并回退选择基准。
 - 版本号按数字比较，不使用字符串排序。
-- 优先选择同渠道且版本更早的最大 Tag；正式版没有更早正式版时兜底到数值最大的更早 `nightly`。
+- 优先选择同渠道且版本更早的最大 Tag；正式版没有更早正式版时，依次回退到更早的 `nightly` → `rc` → `beta` → `alpha`。
 - 预发布版本找不到同渠道基准时按渠道阶梯回退，依次尝试更低的预发布渠道，再兜底更早的 `nightly`，最后回退正式版（`rc` → `beta` → `alpha` → `nightly` → 正式版，`nightly` → `rc` → `beta` → `alpha` → 正式版），同级取版本最大。同核心 `nightly` 比同核心 `rc` / `beta` / `alpha` 更新，不能作为它们的基准。
+- 因此 `v1.0.0` 可以直接以 `v1.0.0-rc.2` 作为基准，不会因为「没有更早的正式版」而报错。
 - 仓库没有任何可比较 Tag 时输出首次发布正文，可通过 `first_release` 自定义，默认「首次发布」。
 - 仓库存在其他版本 Tag，但找不到更早基准时失败，避免生成错误的更新范围。
 - 更新内容格式与 [cnbcool/changelog](https://cnb.cool/cnb/plugins/cnbcool/changelog) 插件保持一致（基于 conventional-changelog 的 angular preset），链接结构为 GitHub 地址。

@@ -81,6 +81,10 @@ func TestPreviousTagChannels(t *testing.T) {
 		{"v1.3.0-rc.1", []string{"v1.2.10-nightly.20261120", "v1.2.9"}, "v1.2.10-nightly.20261120"},
 		{"v1.0.8", []string{"v1.0.8-nightly.20261201"}, "v1.0.8-nightly.20261201"},
 		{"v1.0.8", []string{"v1.0.8-nightly.20261201", "v1.0.7"}, "v1.0.7"},
+		// 正式版没有更早的正式版时，回退到同核心的预发布；二选一时取最接近正式版的渠道。
+		{"v1.0.0", []string{"v1.0.0-rc.2", "v1.0.0-rc.1", "v1.0.0-beta.1"}, "v1.0.0-rc.2"},
+		{"v1.0.0", []string{"v1.0.0-beta.3", "v1.0.0-alpha.1"}, "v1.0.0-beta.3"},
+		{"v1.0.0", []string{"v1.0.0-alpha.1"}, "v1.0.0-alpha.1"},
 	} {
 		t.Run(tc.version, func(t *testing.T) {
 			current, _ := ParseVersion(tc.version)

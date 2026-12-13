@@ -119,9 +119,10 @@ func CompareVersions(a, b Version) int {
 }
 
 // fallbackChannels 返回当前渠道找不到同渠道基准时依次尝试的更低渠道和 nightly，最后回退正式版。
+// 正式版优先与上一个正式版比较，没有正式版时再依次回退到 nightly / rc / beta / alpha。
 func fallbackChannels(channel string) []string {
 	if channel == "stable" {
-		return []string{"nightly"}
+		return []string{"nightly", "rc", "beta", "alpha"}
 	}
 	rank := channelRanks[channel]
 	channels := make([]string, 0, rank+2)

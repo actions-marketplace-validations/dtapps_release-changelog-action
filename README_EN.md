@@ -209,8 +209,9 @@ Outputs are written through `GITHUB_OUTPUT`; the deprecated `set-output` command
 - Supported formats: `vX.Y.Z`, `vX.Y.Z-rc.N`, `vX.Y.Z-beta.N`, `vX.Y.Z-alpha.N`, `vX.Y.Z-nightly.YYYYMMDD`, and `vYYYYMMDDHHmmss`.
 - `vYYYYMMDDHHmmss` (e.g. `v20261202164234`) is treated as a stable release and sorted by its 14-digit timestamp value; it can coexist with historical three-part versions and be considered when falling back to a baseline.
 - Version numbers are compared numerically, not as strings.
-- Prefer the largest earlier tag in the same channel; when a stable release has no earlier stable release, fall back to the largest earlier `nightly`.
+- Prefer the largest earlier tag in the same channel; when a stable release has no earlier stable release, fall back to an earlier `nightly` → `rc` → `beta` → `alpha` in that order.
 - When a prerelease has no baseline in the same channel, fall back through lower prerelease channels, then an earlier `nightly`, and finally an earlier stable release (`rc` → `beta` → `alpha` → `nightly` → stable; `nightly` → `rc` → `beta` → `alpha` → stable), choosing the largest version at each level. A `nightly` with the same core version is newer than same-core `rc` / `beta` / `alpha` and cannot serve as their baseline.
+- As a result, `v1.0.0` can use `v1.0.0-rc.2` as its baseline instead of failing because no earlier stable release exists.
 - When the repository has no comparable tag, output the first-release body; customize it with `first_release`, or use the built-in "First release" text.
 - When other version tags exist but no earlier baseline can be found, fail rather than generate an incorrect changelog range.
 - Changelog format is consistent with the [cnbcool/changelog](https://cnb.cool/cnb/plugins/cnbcool/changelog) plugin (based on conventional-changelog's angular preset), with GitHub-style links.
