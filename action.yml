@@ -89,18 +89,25 @@ inputs:
 outputs:
   body_file:
     description: '生成的 Markdown 文件路径；工作区内返回相对 GITHUB_WORKSPACE 的路径，可直接传给后续步骤'
+    value: ${{ steps.run.outputs.body_file }}
   version:
     description: '变更内容的结束版本（当前版本号）'
+    value: ${{ steps.run.outputs.version }}
   previous_tag:
     description: '变更内容的开始版本（选中的基准 Tag）；首次发布时为空'
+    value: ${{ steps.run.outputs.previous_tag }}
   commit_count:
     description: '基准 Tag 到当前提交之间的提交数'
+    value: ${{ steps.run.outputs.commit_count }}
   artifact_count:
     description: 'Release 模式识别的产物数量；changelog / issue / discussions 模式为 0'
+    value: ${{ steps.run.outputs.artifact_count }}
   build_time:
     description: 'Release / issue / discussions 模式的构建时间，带数值时区偏移和时区名'
+    value: ${{ steps.run.outputs.build_time }}
   build_date:
     description: 'Release / issue / discussions 模式的构建日期，格式为 YYYY-MM-DD'
+    value: ${{ steps.run.outputs.build_date }}
 
 runs:
   using: 'composite'
@@ -115,6 +122,7 @@ runs:
     # Composite Action 不会自动注入 INPUT_*，这里按 Docker Action 的规则显式映射，
     # 保证配置文件与 with 参数的优先级逻辑完全一致。
     - name: 生成正文
+      id: run
       shell: bash
       env:
         INPUT_MODE: ${{ inputs.mode }}
