@@ -402,7 +402,7 @@ jobs:
       contents: read
     # 三个 Skill 发布 CLI（skillhub / clawhub / secure-skills）已预装在该镜像中。
     container:
-      image: ghcr.io/dtapps/node/skill:26.15.0
+      image: ghcr.io/dtapps/node/skill:26.15.1
       env:
         GIT_SHIM_SAFE_DIRECTORY: 'true'
     env:
@@ -468,7 +468,7 @@ jobs:
       contents: read
     # 三个 Skill 发布 CLI（skillhub / clawhub / secure-skills）已预装在该镜像中。
     container:
-      image: ghcr.io/dtapps/node/skill:26.15.0
+      image: ghcr.io/dtapps/node/skill:26.15.1
       env:
         GIT_SHIM_SAFE_DIRECTORY: 'true'
     env:
@@ -547,7 +547,7 @@ jobs:
       contents: read
     # 三个 Skill 发布 CLI（skillhub / clawhub / secure-skills）已预装在该镜像中。
     container:
-      image: ghcr.io/dtapps/node/skill:26.15.0
+      image: ghcr.io/dtapps/node/skill:26.15.1
       env:
         GIT_SHIM_SAFE_DIRECTORY: 'true'
     env:
