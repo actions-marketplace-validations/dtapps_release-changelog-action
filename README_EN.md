@@ -10,6 +10,7 @@ Generate changelog content from Git tags and commit history in GitHub Actions, a
 - `discussions`: Identical to `issue`, used to generate a GitHub Discussions body.
 - Automatically infer the repository URL, download URL, commit links, and current commit SHA.
 - Does not create, delete, or move Releases / Git tags.
+- No build required: the composite Action downloads the static binary for the runner platform (linux / darwin / windows) from the matching Release archive.
 
 ## Quick start
 
@@ -118,6 +119,7 @@ GitHub Actions converts `with` parameters into `INPUT_*` environment variables. 
 |---------------------------|---------|---------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `mode`                    | string  | None, required                              | Output mode: `changelog` (changelog content only) / `release` (full Release body) / `issue` (release information + changelog) / `discussions` (same as `issue`)                                        |
 | `version`                 | string  | None, required                              | Current version, accepting `vX.Y.Z`, `vX.Y.Z-rc.N`, `vX.Y.Z-beta.N`, `vX.Y.Z-alpha.N`, `vX.Y.Z-nightly.YYYYMMDD`, `vYYYYMMDDHHmmss`; a missing `v` prefix is added automatically                       |
+| `cli_version`             | string  | `latest`                                    | CLI version to run, a Release tag such as `v1.2.3`; `latest` means the latest stable release                                                                                                           |
 | `config_file`             | string  | `.github/release-changelog.{yml,yaml}`      | Config file path, relative to `workspace`, only `.yml` / `.yaml` are supported; when unset, `.yml` then `.yaml` are tried and all-missing is skipped silently; an explicitly specified path must exist |
 | `workspace`               | string  | `GITHUB_WORKSPACE`                          | Git repository directory; defaults to `.` when GitHub environment variables are not set                                                                                                                |
 | `out_file`                | string  | `release_body.md`                           | Body output file; relative paths are based on `workspace`                                                                                                                                              |
@@ -199,7 +201,7 @@ Use it correctly: pass the step output directly to subsequent steps; do not manu
     body_path: ${{ steps.release.outputs.body_file }}
 ```
 
-Incorrect usage: `/github/workspace/release_body.md`. This is an absolute path inside the Docker Action container and cannot be accessed by subsequent steps on the Runner; do not treat `body_file` as a container path either.
+Incorrect usage: hand-building an absolute path such as `/github/workspace/release_body.md`. `body_file` already gives a workspace-relative path, so use it as is.
 
 Outputs are written through `GITHUB_OUTPUT`; the deprecated `set-output` command is not used.
 
