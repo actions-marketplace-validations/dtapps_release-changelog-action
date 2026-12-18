@@ -10,6 +10,7 @@
 - `discussions`：与 `issue` 完全一致，用于生成 GitHub Discussions 正文。
 - 自动推导仓库地址、下载地址、提交链接和当前提交 SHA。
 - 不创建、删除或移动 Release / Git Tag。
+- 免构建：Composite Action 运行时按平台（linux / darwin / windows）自动下载对应 Release 归档里的静态二进制。
 
 ## 快速开始
 
@@ -118,6 +119,7 @@ GitHub Actions 会将 `with` 参数转换为 `INPUT_*` 环境变量。布尔值�
 |---------------------------|---------|------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
 | `mode`                    | string  | 无，必填                                 | 输出模式：`changelog`（仅变更内容）/ `release`（完整 Release 正文）/ `issue`（发布信息 + 变更内容）/ `discussions`（同 `issue`）             |
 | `version`                 | string  | 无，必填                                 | 当前版本，接受 `vX.Y.Z`、`vX.Y.Z-rc.N`、`vX.Y.Z-beta.N`、`vX.Y.Z-alpha.N`、`vX.Y.Z-nightly.YYYYMMDD`、`vYYYYMMDDHHmmss`；省略 `v` 时自动补齐 |
+| `cli_version`             | string  | `latest`                                 | 要执行的 CLI 版本，填 Release tag（如 `v1.2.3`）；`latest` 表示最新正式版                                                                    |
 | `config_file`             | string  | `.github/release-changelog.{yml,yaml}`   | 配置文件路径，相对 `workspace`，只支持 `.yml` / `.yaml`；未传值时依次尝试默认 `.yml`、`.yaml`，都不存在则静默跳过；显式指定但不存在时失败    |
 | `workspace`               | string  | `GITHUB_WORKSPACE`                       | Git 仓库目录；未设置 GitHub 环境变量时为 `.`                                                                                                 |
 | `out_file`                | string  | `release_body.md`                        | 正文输出文件，相对路径基于 `workspace`                                                                                                       |
@@ -199,7 +201,7 @@ discussions:
     body_path: ${{ steps.release.outputs.body_file }}
 ```
 
-错误用法：`/github/workspace/release_body.md`。这是 Docker Action 容器内的绝对路径，Runner 上的后续步骤无法访问；也不要把 `body_file` 当成容器路径去读取。
+错误用法：手动拼接绝对路径，例如 `/github/workspace/release_body.md`。`body_file` 已经给出相对工作区的路径，直接使用即可。
 
 输出通过 `GITHUB_OUTPUT` 写入，不使用已弃用的 `set-output` 命令。
 

@@ -48,7 +48,12 @@ type settings struct {
 	configFile            string
 }
 
+// version 版本号，打包时通过 ldflags 注入（RawVersion）。
+var version = "dev"
+
 func main() {
+	// 打包时由 goreleaser 注入版本号，启动时打印便于核对实际使用的 CLI 版本。
+	fmt.Fprintf(os.Stderr, "版本: %s\n", version)
 	if err := run(os.Stdout, os.Stderr); err != nil {
 		fmt.Fprintf(os.Stderr, "错误: %v\n", err)
 		os.Exit(1)
