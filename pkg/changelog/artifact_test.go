@@ -28,6 +28,9 @@ func TestParseArtifact(t *testing.T) {
 		{"Kai-1.0.0-beta.1-windows-amd64-installer.exe", "Windows", "x86_64", ".exe", "Kai", "installer"},
 		{"Kai-0.2.11-nightly.20261208-windows-amd64-install.exe", "Windows", "x86_64", ".exe", "Kai", "installer"},
 		{"App-darwin-arm64.zip", "macOS", "ARM64", ".zip", "App", ""},
+		{"CertFlow-1.0.0-rc.6-darwin-amd64.app.zip", "macOS", "x86_64", ".app.zip", "CertFlow", ""},
+		{"CertFlow-1.0.0-rc.6-darwin-arm64.app.zip", "macOS", "ARM64", ".app.zip", "CertFlow", ""},
+		{"App-darwin-arm64.app.zip", "macOS", "ARM64", ".app.zip", "App", ""},
 		{"Kai-1.0.0-beta.1-darwin-arm64.dmg", "macOS", "ARM64", ".dmg", "Kai", ""},
 		{"Kai-1.0.0-beta.1-darwin-amd64.dmg", "macOS", "x86_64", ".dmg", "Kai", ""},
 		{"backend-linux-amd64.pkg.tar.zst", "Linux", "x86_64", ".pkg.tar.zst", "backend", ""},
@@ -148,6 +151,7 @@ func TestListArtifactsTripletSortsByComponent(t *testing.T) {
 func TestDescribeArtifact(t *testing.T) {
 	for _, tc := range []struct{ name, want string }{
 		{"App-darwin-arm64.zip", "macOS 应用包（zip，解压得到 App.app）"},
+		{"CertFlow-1.0.0-rc.6-darwin-amd64.app.zip", "macOS 应用包（zip，解压得到 CertFlow.app）"},
 		{"Kai-1.0.0-beta.1-darwin-arm64.dmg", "macOS 安装镜像（dmg，拖入 Applications）"},
 		{"App_amd64.deb", "Debian/Ubuntu 安装包（dpkg -i）"},
 		{"App-arm64.fpk", "飞牛 fnOS 应用包（应用中心 → 手动安装）"},

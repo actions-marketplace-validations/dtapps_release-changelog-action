@@ -233,7 +233,7 @@ discussions:
 
 `release` 模式读取 `artifact_dir` 中的文件，支持以下扩展名：
 
-归档：`.tar.gz`、`.tgz`、`.tar.xz`、`.txz`、`.tar.zst`、`.tzst`、`.tar`、`.gz`、`.xz`、`.zip`、`.exe.zip`
+归档：`.tar.gz`、`.tgz`、`.tar.xz`、`.txz`、`.tar.zst`、`.tzst`、`.tar`、`.gz`、`.xz`、`.zip`、`.app.zip`、`.exe.zip`
 
 安装包：`.deb`、`.rpm`、`.apk`、`.ipk`、`.pkg.tar.zst`、`.snap`、`.AppImage`、`.xbps`、`.fpk`、`.dmg`、`.pkg`、`.exe`、`.msix`、`.msi`、`.nupkg`
 
@@ -247,6 +247,7 @@ App-windows-amd64-install.exe
 App-windows-amd64-installer.exe
 App-windows-amd64.exe
 App-darwin-arm64.zip
+App-darwin-arm64.app.zip
 App-darwin-arm64.dmg
 App-arm64.fpk
 FnMusicSync-0.1.34-linux-amd64.fpk
@@ -261,8 +262,9 @@ App-linux-amd64.snap
 - `amd64` / `x86_64` 显示为 `x86_64`；`arm64` / `aarch64` 显示为 `ARM64`；同时识别 GoReleaser 的 `386`、`arm`、`armv6`、`armv7`、`ppc64`、`ppc64le`、`s390x`、`riscv64`、`loong64`、`mips*` 等架构名；无法识别的架构显示 `-`。
 - `.deb`、`.rpm`、`.apk`、`.ipk`、`.pkg.tar.zst`、`.AppImage`、`.xbps`、`.snap` 默认按 Linux 产物展示。
 - `.exe`、`.exe.zip`、`.zip`、`.msix`、`.msi`、`.nupkg` 默认按 Windows 产物展示。
-- `.dmg`、`.pkg` 默认按 macOS 产物展示。
+- `.dmg`、`.pkg`、`.app.zip` 默认按 macOS 产物展示。
 - `.exe` 文件名带 `-install` / `-installer` 后缀时按 Windows 安装程序展示（文案「Windows 安装程序（exe，双击安装）」，可用 `DESC_WINDOWS_INSTALLER` 覆盖）。
+- `.app.zip` 按 macOS 应用包展示（文案「macOS 应用包（zip，解压得到 {APP}.app）」，可用 `DESC_MACOS_ZIP` 覆盖），例如 Wake 的 `CertFlow-1.0.0-rc.6-darwin-amd64.app.zip`。
 - `.fpk` 固定按 fnOS 产物展示；文件名即使包含 `linux` 段（例如 `App-0.1.34-linux-amd64.fpk`）也不会被判成 Linux。
 - `.dmg` 按 macOS 安装镜像展示（文案「macOS 安装镜像（dmg，拖入 Applications）」，可用 `DESC_MACOS_DMG` 覆盖）。
 - 多组件项目使用 `artifact_layout: triplet`，文件名第一段作为组件名。
