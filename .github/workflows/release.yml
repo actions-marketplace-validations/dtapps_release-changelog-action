@@ -46,7 +46,7 @@ jobs:
       TAG_INPUT: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
     steps:
       - name: 检出代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
       - name: 解析版本号
@@ -90,7 +90,7 @@ jobs:
             goarch: arm64
     steps:
       - name: 检出代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs['version-gate'].outputs.tag }}
       - name: 设置 Buildx
@@ -175,7 +175,7 @@ jobs:
         GIT_SHIM_SAFE_DIRECTORY: 'true'
     steps:
       - name: 检出代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs['version-gate'].outputs.tag }}
           # tag 历史必须完整，goreleaser 要按 tag 计算版本
@@ -234,7 +234,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: 检出代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs['version-gate'].outputs.tag }}
           fetch-depth: 0
@@ -309,7 +309,7 @@ jobs:
       VERSION: ${{ needs['version-gate'].outputs.tag }}
     steps:
       - name: 检出代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs['version-gate'].outputs.tag }}
           fetch-depth: 0
@@ -342,7 +342,7 @@ jobs:
       skills: ${{ steps.diff.outputs.skills }}
     steps:
       - name: 检出代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs['version-gate'].outputs.tag }}
           fetch-depth: 0 # 需要完整 Tag 历史来对比上一个 Tag
@@ -406,7 +406,7 @@ jobs:
       SKILLS: ${{ needs['skill-diff'].outputs.skills }}
     steps:
       - name: 检出代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs['version-gate'].outputs.tag }}
       # version 是去掉 v 前缀的包版本号，用仓库内脚本写入各 Skill 的 SKILL.md frontmatter。
@@ -461,7 +461,7 @@ jobs:
       SKILLS: ${{ needs['skill-diff'].outputs.skills }}
     steps:
       - name: 检出代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs['version-gate'].outputs.tag }}
       - name: 同步 Skill 版本
@@ -518,7 +518,7 @@ jobs:
       SKILLS: ${{ needs['skill-diff'].outputs.skills }}
     steps:
       - name: 检出代码
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs['version-gate'].outputs.tag }}
       - name: 同步 Skill 版本
