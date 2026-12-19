@@ -96,9 +96,9 @@ func listArtifacts(dir, layout string, filter ArtifactFilter) ([]Artifact, error
 }
 
 // artifactExts 是 release 模式识别的扩展名，覆盖 GoReleaser / nfpm / Wake 的产物。
-// 长后缀在前，保证 .pkg.tar.zst、.tar.gz、.exe.zip 这类组合后缀优先匹配。
+// 长后缀在前，保证 .pkg.tar.zst、.tar.gz、.app.zip、.exe.zip 这类组合后缀优先匹配。
 var artifactExts = []string{
-	".pkg.tar.zst", ".exe.zip",
+	".pkg.tar.zst", ".app.zip", ".exe.zip",
 	".tar.gz", ".tar.xz", ".tar.zst", ".tgz", ".txz", ".tzst", ".tar",
 	".AppImage", ".dmg", ".pkg",
 	".deb", ".rpm", ".apk", ".ipk", ".fpk", ".xbps", ".snap",
@@ -190,7 +190,7 @@ func platformOfExt(ext string) string {
 		return "fnOS"
 	case ".exe", ".exe.zip", ".zip", ".msix", ".msi", ".nupkg":
 		return "Windows"
-	case ".dmg", ".pkg":
+	case ".dmg", ".pkg", ".app.zip":
 		return "macOS"
 	}
 	return ""
@@ -247,6 +247,7 @@ func describeArtifact(item Artifact) string {
 	key := item.Platform + ":" + item.Kind + ":" + item.Ext
 	defaults := map[string]string{
 		"macOS::.zip":            "DESC_MACOS_ZIP",
+		"macOS::.app.zip":        "DESC_MACOS_ZIP",
 		"macOS::.tar.gz":         "DESC_MACOS_TARGZ",
 		"macOS::.dmg":            "DESC_MACOS_DMG",
 		"macOS::.pkg":            "DESC_MACOS_PKG",
