@@ -233,7 +233,7 @@ Outputs are written through `GITHUB_OUTPUT`; the deprecated `set-output` command
 
 `release` mode reads files in `artifact_dir`. Supported extensions are:
 
-Archives: `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar`, `.gz`, `.xz`, `.zip`, `.exe.zip`
+Archives: `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar`, `.gz`, `.xz`, `.zip`, `.app.zip`, `.exe.zip`
 
 Packages: `.deb`, `.rpm`, `.apk`, `.ipk`, `.pkg.tar.zst`, `.snap`, `.AppImage`, `.xbps`, `.fpk`, `.dmg`, `.pkg`, `.exe`, `.msix`, `.msi`, `.nupkg`
 
@@ -247,6 +247,7 @@ App-windows-amd64-install.exe
 App-windows-amd64-installer.exe
 App-windows-amd64.exe
 App-darwin-arm64.zip
+App-darwin-arm64.app.zip
 App-darwin-arm64.dmg
 App-arm64.fpk
 FnMusicSync-0.1.34-linux-amd64.fpk
@@ -261,8 +262,9 @@ Detection rules:
 - `amd64` / `x86_64` is displayed as `x86_64`; `arm64` / `aarch64` is displayed as `ARM64`; GoReleaser architecture names such as `386`, `arm`, `armv6`, `armv7`, `ppc64`, `ppc64le`, `s390x`, `riscv64`, `loong64`, and `mips*` are also recognized; an unrecognized architecture is displayed as `-`.
 - `.deb`, `.rpm`, `.apk`, `.ipk`, `.pkg.tar.zst`, `.AppImage`, `.xbps`, and `.snap` are displayed as Linux artifacts by default.
 - `.exe`, `.exe.zip`, `.zip`, `.msix`, `.msi`, and `.nupkg` are displayed as Windows artifacts by default.
-- `.dmg` and `.pkg` are displayed as macOS artifacts by default.
+- `.dmg`, `.pkg`, and `.app.zip` are displayed as macOS artifacts by default.
 - An `.exe` filename ending with `-install` / `-installer` is shown as a Windows installer (text "Windows 安装程序（exe，双击安装）", overridable via `DESC_WINDOWS_INSTALLER`).
+- `.app.zip` is displayed as a macOS app package (text "macOS 应用包（zip，解压得到 {APP}.app）", overridable via `DESC_MACOS_ZIP`), for example Wake's `CertFlow-1.0.0-rc.6-darwin-amd64.app.zip`.
 - `.fpk` is always displayed as a fnOS artifact; a filename containing a `linux` segment (for example `App-0.1.34-linux-amd64.fpk`) is not treated as Linux.
 - `.dmg` is displayed as a macOS disk image (text "macOS 安装镜像（dmg，拖入 Applications）", overridable via `DESC_MACOS_DMG`).
 - For multi-component projects, use `artifact_layout: triplet`; the first segment of the filename is used as the component name.
