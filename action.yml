@@ -122,7 +122,7 @@ runs:
   steps:
     # 获取当前正在执行的 Action 对应版本的仓库脚本
     - name: 获取 Action 脚本
-      uses: actions/checkout@v7
+      uses: actions/checkout@v7.0.1
       env:
         ACTION_REPOSITORY: ${{ github.action_repository }}
         ACTION_REF: ${{ github.action_ref }}
